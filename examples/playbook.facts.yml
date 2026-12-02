@@ -1,4 +1,5 @@
-- hosts: all
+- name: Show the Ansible facts of the nodes
+  hosts: all
   gather_facts: true
   tasks:
     - name: Ansible facts

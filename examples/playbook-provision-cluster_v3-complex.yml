@@ -19,7 +19,7 @@
         install_cni_plugins_dir: /opt/cni/bin
         install_cni_config_dir: /var/lib/opensvc/cni/net.d
 
-    - name: Import role install_backend_network
+    - name: Configure the IPv4 backend network
       ansible.builtin.import_role:
         name: opensvc.cluster_v3.install_backend_network
       vars:
@@ -27,7 +27,7 @@
         install_backend_network_subnet_range: 10.123.0.0/16
         install_backend_network_subnet_mask_per_node: 20
 
-    - name: Import role install_backend_network
+    - name: Configure the IPv6 backend network
       ansible.builtin.import_role:
         name: opensvc.cluster_v3.install_backend_network
       vars:

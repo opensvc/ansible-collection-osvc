@@ -1,8 +1,9 @@
-- hosts: all
+- name: Provision an OpenSVC v2 cluster
+  hosts: all
   gather_facts: true
   tasks:
-    - name: import role provision_cluster
-      import_role:
+    - name: Import role provision_cluster
+      ansible.builtin.import_role:
         name: opensvc.cluster.provision_cluster
       vars:
         provision_cluster_osvc_clustername: testcluster

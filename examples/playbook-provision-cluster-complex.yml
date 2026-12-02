@@ -1,7 +1,8 @@
-- hosts: all
+- name: Provision an OpenSVC v2 cluster with all the options
+  hosts: all
   tasks:
-    - name: import role provision_cluster
-      import_role:
+    - name: Import role provision_cluster
+      ansible.builtin.import_role:
         name: opensvc.cluster.provision_cluster
       vars:
         provision_cluster_osvc_clustername: testcluster
@@ -20,33 +21,33 @@
         provision_cluster_osvc_ca_cert_country: 'FR'
         provision_cluster_osvc_ca_cert_org: 'The Cluster Company'
 
-    - name: import role install_cni
-      import_role:
+    - name: Import role install_cni
+      ansible.builtin.import_role:
         name: opensvc.cluster.install_cni
       vars:
         install_cni_osvc_cni_plugins_dir: /opt/cni/bin
         install_cni_osvc_cni_config_dir: /var/lib/opensvc/cni/net.d
 
-    - name: import role install_backend_network
-      import_role:
+    - name: Configure the IPv4 backend network
+      ansible.builtin.import_role:
         name: opensvc.cluster.install_backend_network
       vars:
         install_backend_network_osvc_backend_subnet_name: backendipv4
         install_backend_network_osvc_backend_subnet_range: 10.123.0.0/16
         install_backend_network_osvc_backend_subnet_ips_per_node: 4096
 
-    - name: import role install_backend_network
-      import_role:
+    - name: Configure the IPv6 backend network
+      ansible.builtin.import_role:
         name: opensvc.cluster.install_backend_network
       vars:
         install_backend_network_osvc_backend_subnet_name: backendipv6
         install_backend_network_osvc_backend_subnet_range: fdfe::/112
         install_backend_network_osvc_backend_subnet_ips_per_node: 1024
 
-    - name: import role install_drbd
-      import_role:
+    - name: Import role install_drbd
+      ansible.builtin.import_role:
         name: opensvc.cluster.install_drbd
 
-    - name: import role install_dns
-      import_role:
+    - name: Import role install_dns
+      ansible.builtin.import_role:
         name: opensvc.cluster.install_dns

@@ -1,5 +1,6 @@
-- hosts: all
+- name: Unprovision the OpenSVC v2 cluster
+  hosts: all
   tasks:
-    - name: import role unprovision_cluster
-      import_role:
+    - name: Import role unprovision_cluster
+      ansible.builtin.import_role:
         name: opensvc.cluster.unprovision_cluster
