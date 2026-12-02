@@ -1,0 +1,75 @@
+---
+# Red Hat partner certification: collections must support ansible-core 2.16
+# as minimum, be tested with python 3.12, and pass ansible-test sanity.
+#
+# The jobs run in a python container of the forge runner (label docker).
+# The python images have no node, so actions/checkout cannot run there:
+# the commit is fetched with git.
+name: opensvc.cluster
+
+on:
+  push:
+    paths:
+      - "ansible_collections/opensvc/cluster/**"
+      - ".forgejo/workflows/cluster.yml"
+  pull_request:
+    paths:
+      - "ansible_collections/opensvc/cluster/**"
+      - ".forgejo/workflows/cluster.yml"
+  workflow_dispatch:
+
+jobs:
+  sanity:
+    name: sanity (ansible-core ${{ matrix.ansible }}, python ${{ matrix.python }})
+    runs-on: docker
+    container:
+      image: python:${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ansible: ["2.16", "2.20", "2.21"]
+        python: ["3.12"]
+    steps:
+      - name: Fetch the commit
+        run: |
+          git config --global --add safe.directory '*'
+          git init -q .
+          git fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      # antsibull-changelog enables the ansible-test changelog sanity test
+      - name: Install ansible-core and antsibull-changelog
+        run: pip install -q --root-user-action ignore "ansible-core~=${{ matrix.ansible }}.0" antsibull-changelog
+
+      # ansible-test needs the ansible_collections/<namespace>/<name> path
+      - name: Run ansible-test sanity
+        working-directory: ansible_collections/opensvc/cluster
+        run: ansible-test sanity --python ${{ matrix.python }} --color yes
+
+  lint:
+    name: lint (ansible-core ${{ matrix.ansible }}, python ${{ matrix.python }})
+    runs-on: docker
+    container:
+      image: python:${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ansible: ["2.16", "2.20", "2.21"]
+        python: ["3.12"]
+    steps:
+      - name: Fetch the commit
+        run: |
+          git config --global --add safe.directory '*'
+          git init -q .
+          git fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Install ansible-core and ansible-lint
+        run: pip install -q --root-user-action ignore "ansible-core~=${{ matrix.ansible }}.0" ansible-lint
+
+      - name: Run ansible-lint
+        working-directory: ansible_collections/opensvc/cluster
+        # lets the playbooks resolve the roles by FQCN
+        env:
+          ANSIBLE_COLLECTIONS_PATH: ${{ github.workspace }}
+        run: ansible-lint --profile production
