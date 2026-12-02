@@ -94,13 +94,20 @@ You can contribute to this collection by using the development environment:
 2. Build the docker image
   * install all prerequisites
   * embedds the current collection with your changes
+
+    `build.img.sh` writes the `requirements.<version>.txt` file of each Ansible
+    release it supports (generated files, not tracked by git) and prints the
+    build commands.
+    Run it, then the `docker build` command of the release you want, here
+    tagged `osvccol:test`:
     ```shell
     user@node:~/dev$ cd ansible-collection-osvc
-    user@node:~/dev/ansible-collection-osvc$ docker build -t osvccol:test .
+    user@node:~/dev/ansible-collection-osvc$ ./build.img.sh
+    user@node:~/dev/ansible-collection-osvc$ docker build --network host --build-arg PYTHON_IMAGE=<python image> --build-arg REQUIREMENTS_FILE=requirements.<version>.txt -f Dockerfile -t osvccol:test .
     ```
 3. Spawn a docker container using the new image, and start testing your changes using the bind mounted `examples` directory
     ```shell
-    user@node:~/dev/ansible-collection-osvc$ docker run --rm -v $HOME/dev/ansible-collection-osvc/examples:/examples -it osvccol:stable /bin/sh
+    user@node:~/dev/ansible-collection-osvc$ docker run --rm -v $HOME/dev/ansible-collection-osvc/examples:/examples -it osvccol:test /bin/sh
     /examples # 
     ```
 4. Update `inventory` and `ssh.private.key` files
@@ -141,13 +148,10 @@ If you need to rework your changes, just follow those steps :
 
 1. Exit the docker container with `exit` or `CTRL+d`
 2. Fix your code
-3. Update the docker image
-    ```shell
-    user@node:~/dev/ansible-collection-osvc$ docker build -t osvccol:test .
-    ```
+3. Update the docker image, with the same `docker build` command as above
 4. Spawn a new docker container
     ```shell
-    user@node:~/dev/ansible-collection-osvc$ docker run --rm -v $HOME/dev/ansible-collection-osvc/examples:/examples -it osvccol:stable /bin/sh
+    user@node:~/dev/ansible-collection-osvc$ docker run --rm -v $HOME/dev/ansible-collection-osvc/examples:/examples -it osvccol:test /bin/sh
     ```
 5. Repeat your tests
     ```shell

@@ -2,3 +2,4 @@
 */collections/*
 *.old
 examples/ssh.private.key
+requirements.[0-9]*.txt

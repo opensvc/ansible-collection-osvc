@@ -1,7 +1,0 @@
-ansible~=13.8.0
-pylint
-pyyaml
-ansible-lint
-yamllint
-dnspython
-docker
