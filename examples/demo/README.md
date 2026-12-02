@@ -5,7 +5,7 @@
 This playbook installs OpenSVC basics.
 
 ```
-docker run --rm -v /home/opensvc/demo/ansible-collection-osvc/examples:/examples -it osvccol:11.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.v3.yml
+docker run --rm -v $PWD/examples:/examples -it osvccol:15.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.v3.yml
 ```
 
 ## Playbook drbd
@@ -13,7 +13,7 @@ docker run --rm -v /home/opensvc/demo/ansible-collection-osvc/examples:/examples
 This playbook provisions a DRBD service.
 
 ```
-docker run --rm -v /home/opensvc/demo/ansible-collection-osvc/examples:/examples -it osvccol:11.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.rhel_demo_drbd.yml
+docker run --rm -v $PWD/examples:/examples -it osvccol:15.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.rhel_demo_drbd.yml
 ```
 
 ## Playbook haproxy
@@ -21,5 +21,5 @@ docker run --rm -v /home/opensvc/demo/ansible-collection-osvc/examples:/examples
 This playbook deploys an HAProxy service.
 
 ```
-docker run --rm -v /home/opensvc/demo/ansible-collection-osvc/examples:/examples -it osvccol:11.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.rhel_demo_haproxy.yml
+docker run --rm -v $PWD/examples:/examples -it osvccol:15.1.0 ansible-playbook -v -i /examples/inventory.rhel10 /examples/demo/playbook.rhel_demo_haproxy.yml
 ```

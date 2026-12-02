@@ -45,16 +45,16 @@ tags:
 dependencies: {}
 
 # URL of the originating SCM repository
-repository: https://github.com/opensvc/ansible-collection-osvc
+repository: https://forge.opensvc.com/opensvc/ansible-collection
 
 # URL to any online docs
-documentation: https://github.com/opensvc/ansible-collection-osvc/blob/master/ansible_collections/opensvc/cluster_v3/README.md
+documentation: https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster_v3/README.md
 
 # Homepage of the collection/project
-homepage: https://github.com/opensvc/ansible-collection-osvc
+homepage: https://forge.opensvc.com/opensvc/ansible-collection
 
 # URL to the collection issue tracker
-issues: https://github.com/opensvc/ansible-collection-osvc/issues
+issues: mailto:ansible@opensvc.com
 
 # files and directories to exclude when building the collection artifact
 build_ignore:

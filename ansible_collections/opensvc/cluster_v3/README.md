@@ -26,7 +26,7 @@ It provides roles to:
 - remove the services and the cluster (`unprovision_services`, `unprovision_cluster`)
 
 Each role is documented by the README of its directory, in the
-[roles directory](https://github.com/opensvc/ansible-collection-osvc/tree/master/ansible_collections/opensvc/cluster_v3/roles).
+[roles directory](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster_v3/roles).
 
 To deploy OpenSVC v2 clusters, use the `opensvc.cluster` collection instead.
 
@@ -51,7 +51,7 @@ The managed nodes need:
 
 Red Hat customers install this certified collection from
 [Red Hat Ansible Automation Hub](https://console.redhat.com/ansible/automation-hub/repo/published/opensvc/cluster_v3/).
-Red Hat does not support installing collections from GitHub.
+Red Hat does not support installing collections from a Git repository.
 
 To install from Automation Hub with the `ansible-galaxy` command-line tool,
 declare the Automation Hub server, with an offline token got from the
@@ -236,7 +236,7 @@ Known limitations:
   because rpm 4.11 can not verify packages signed with a gpg subkey.
 
 Example playbooks are available in the
-[examples directory](https://github.com/opensvc/ansible-collection-osvc/tree/master/examples)
+[examples directory](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/examples)
 of the repository.
 
 ## Support
@@ -246,15 +246,15 @@ through Red Hat Ansible Automation Platform (AAP), using the **Create issue**
 button on the top right corner of the collection page of Automation Hub.
 
 If a support case can not be opened with Red Hat, or if the collection was
-obtained from Ansible Galaxy or GitHub, report issues and ask questions on the
-[GitHub issue tracker](https://github.com/opensvc/ansible-collection-osvc/issues).
+obtained from Ansible Galaxy or from the Git repository, report issues and ask
+questions by email to [ansible@opensvc.com](mailto:ansible@opensvc.com).
 Community help is also available on the [Ansible Forum](https://forum.ansible.com/).
 
 For OpenSVC commercial support, contact [OpenSVC](https://www.opensvc.com/).
 
 ## Release notes and roadmap
 
-See the [CHANGELOG](https://github.com/opensvc/ansible-collection-osvc/blob/master/ansible_collections/opensvc/cluster_v3/CHANGELOG.md)
+See the [CHANGELOG](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster_v3/CHANGELOG.md)
 for a history of notable changes to this collection.
 
 See the [Red Hat Ansible Automation Platform Life Cycle](https://access.redhat.com/support/policy/updates/ansible-automation-platform)
@@ -270,7 +270,7 @@ page for the support timeline of the platform.
 
 This collection is licensed under the Apache License, Version 2.0.
 
-See the [LICENSE](https://github.com/opensvc/ansible-collection-osvc/blob/master/ansible_collections/opensvc/cluster_v3/LICENSE)
+See the [LICENSE](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster_v3/LICENSE)
 file for the full text, also included in the collection tarball, or
 [apache.org](https://www.apache.org/licenses/LICENSE-2.0).
 

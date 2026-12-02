@@ -64,13 +64,13 @@ dependencies:
   "opensvc.cluster": ">=1.0.0"
 
 # The URL of the originating SCM repository
-repository: https://github.com/opensvc/ansible-collection-osvc
+repository: https://forge.opensvc.com/opensvc/ansible-collection
 
 # The URL to any online docs
-documentation: https://github.com/opensvc/ansible-collection-osvc
+documentation: https://forge.opensvc.com/opensvc/ansible-collection
 
 # The URL to the homepage of the collection/project
-homepage: https://github.com/opensvc/ansible-collection-osvc
+homepage: https://forge.opensvc.com/opensvc/ansible-collection
 
 # The URL to the collection issue tracker
-issues: https://github.com/opensvc/ansible-collection-osvc/issues
+issues: mailto:ansible@opensvc.com

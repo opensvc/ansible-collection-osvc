@@ -1,0 +1,6 @@
+---
+bugfixes:
+  - collection metadata and README - point to the repository at
+    https://forge.opensvc.com/opensvc/ansible-collection, the GitHub
+    repository being retired, and to the ansible@opensvc.com address to
+    report issues.

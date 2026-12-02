@@ -57,15 +57,15 @@ through Red Hat Ansible Automation Platform, using the **Create issue** button
 on the collection page of Automation Hub.
 
 If a support case can not be opened with Red Hat, or if the collection was
-obtained from Ansible Galaxy or GitHub, report issues and ask questions on the
-[GitHub issue tracker](https://github.com/opensvc/ansible-collection-osvc/issues).
+obtained from Ansible Galaxy or from the Git repository, report issues and ask
+questions by email to [ansible@opensvc.com](mailto:ansible@opensvc.com).
 Community help is also available on the [Ansible Forum](https://forum.ansible.com/).
 
 For OpenSVC commercial support, contact [OpenSVC](https://www.opensvc.com/).
 
 ## Release Notes
 
-See the [CHANGELOG](https://github.com/opensvc/ansible-collection-osvc/blob/master/ansible_collections/opensvc/cluster/CHANGELOG.md)
+See the [CHANGELOG](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster/CHANGELOG.md)
 for a history of notable changes to this collection.
 
 ## Author
