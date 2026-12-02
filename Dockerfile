@@ -30,4 +30,4 @@ WORKDIR /examples
 
 COPY ./docker-entrypoint.sh /
 ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["check"]
+CMD ["check-playbooks"]
