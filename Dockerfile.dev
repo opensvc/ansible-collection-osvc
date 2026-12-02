@@ -1,38 +1,22 @@
 # ansible-core devel needs python >= 3.13 on the controller
-FROM python:3.13.16-alpine3.23
+FROM python:3.13.18-alpine3.24
 
 LABEL maintainer="OpenSVC Ansible Team <ansible@opensvc.com>"
 LABEL vendor1="OpenSVC"
 
 COPY requirements.dev.txt /tmp
-RUN apk add --update --no-cache ca-certificates \
-                                cargo \
-                                openssh-client \
-                                build-base \
-                                gcc \
-                                g++ \
-                                git \
-                                make \
-                                python3-dev \
-                                py-pip \
-                                libffi-dev \
-                                rust \
-                                shellcheck \
-                                sshpass \
-                                libressl-dev
-
-RUN  pip install --upgrade pip 
-
-RUN  pip install -r /tmp/requirements.dev.txt
-
-RUN pip uninstall -y ansible-base
-
-RUN python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz
-
-RUN                             apk del -r --purge gcc make g++ &&\
-                                rm -rf /source/* &&\
-                                rm -rf /var/cache/apk/* &&\
-                                rm -rf /tmp/*
+# Wheels only for the requirements, no compiler; ansible-core devel is pure
+# python and builds from its source tarball without one.
+RUN apk add --no-cache ca-certificates \
+                       git \
+                       openssh-client \
+                       shellcheck \
+                       sshpass && \
+    pip install --no-cache-dir --root-user-action ignore --only-binary :all: \
+                -r /tmp/requirements.dev.txt && \
+    pip install --no-cache-dir --root-user-action ignore \
+                https://github.com/ansible/ansible/archive/devel.tar.gz && \
+    rm -rf /tmp/*
 
 COPY requirements.dev.yml /tmp/
 
