@@ -2,16 +2,16 @@
 
 # ansible releases built on a maintained ansible-core, see
 # https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html
-ANSIBLE_VERSIONS="12.3.0 13.8.0 14.5.0 15.0.0a2"
+ANSIBLE_VERSIONS="9.13.0 12.3.0 13.8.0 14.7.0 15.1.0"
 
 # ansible >= 15 (ansible-core >= 2.22) needs python >= 3.13 on the controller
 function python_image()
 {
 	local ver=$1
 	if [ ${ver%%.*} -ge 15 ]; then
-		echo python:3.13.16-alpine3.23
+		echo python:3.13.18-alpine3.24
 	else
-		echo python:3.12.15-alpine3.23
+		echo python:3.12.16-alpine3.24
 	fi
 }
 
