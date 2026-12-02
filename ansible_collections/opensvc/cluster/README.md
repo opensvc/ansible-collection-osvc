@@ -1,5 +1,10 @@
 # Ansible Collection - opensvc.cluster
 
+> [!IMPORTANT]
+> This repository moved to [forge.opensvc.com/opensvc/ansible-collection](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster) and is archived:
+> it is no longer updated. Report issues and send patches to
+> [ansible@opensvc.com](mailto:ansible@opensvc.com).
+
 This collection deploys and manages **OpenSVC v2** clusters, the open source
 high availability and orchestration agent.
 

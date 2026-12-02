@@ -1,5 +1,9 @@
-
 # Ansible Collection Development Repository
+
+> [!IMPORTANT]
+> This repository moved to [forge.opensvc.com/opensvc/ansible-collection](https://forge.opensvc.com/opensvc/ansible-collection) and is archived:
+> it is no longer updated. Report issues and send patches to
+> [ansible@opensvc.com](mailto:ansible@opensvc.com).
 
 
 [OpenSVC](https://www.opensvc.com/) supports Ansible for cluster deployment and configuration. This repository includes an Ansible collection with multiple roles and example playbooks, allowing users to easilly build OpenSVC clusters. It is also organised to develop and contribute to this project. Please refer to [Getting Started](#getting-started) section of this readme.

@@ -1,5 +1,10 @@
 # Ansible Collection - opensvc.app
 
+> [!IMPORTANT]
+> This repository moved to [forge.opensvc.com/opensvc/ansible-collection](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/app) and is archived:
+> it is no longer updated. Report issues and send patches to
+> [ansible@opensvc.com](mailto:ansible@opensvc.com).
+
 This collection contains roles for application deployment under OpenSVC clusters.
 
 ## Usage

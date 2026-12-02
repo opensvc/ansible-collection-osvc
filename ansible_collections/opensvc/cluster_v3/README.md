@@ -1,5 +1,10 @@
 # OpenSVC v3 Cluster Collection
 
+> [!IMPORTANT]
+> This repository moved to [forge.opensvc.com/opensvc/ansible-collection](https://forge.opensvc.com/opensvc/ansible-collection/src/branch/master/ansible_collections/opensvc/cluster_v3) and is archived:
+> it is no longer updated. Report issues and send patches to
+> [ansible@opensvc.com](mailto:ansible@opensvc.com).
+
 ## Description
 
 This collection deploys and manages **OpenSVC v3** clusters, the open source
